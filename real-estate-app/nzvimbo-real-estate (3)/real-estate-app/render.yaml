@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: nzvimbo-real-estate
+    env: node
+    plan: free
+    rootDir: real-estate-app
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: UNLOCK_PACK_SIZE
+        value: 5
+      - key: UNLOCK_PACK_PRICE
+        value: 10
+      - key: UNLOCK_PACK_CURRENCY
+        value: USD
