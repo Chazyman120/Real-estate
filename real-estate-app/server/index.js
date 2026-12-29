@@ -6,7 +6,24 @@ const url = require('url');
 
 const { getUserFromToken, extractToken } = require('./auth');
 const { sendJson } = require('./util');
+const db = require('./db');
 
+function bootstrapAdminFromEnv() {
+  const email = process.env.BOOTSTRAP_ADMIN_EMAIL;
+  if (!email) return;
+  const user = db.prepare('SELECT * FROM users WHERE email = ?').get(email.toLowerCase());
+  if (!user) {
+    console.log(`BOOTSTRAP_ADMIN_EMAIL is set to ${email}, but no account with that email exists yet. Sign up on the site first, then restart the service.`);
+    return;
+  }
+  if (user.role !== 'admin') {
+    db.prepare("UPDATE users SET role = 'admin' WHERE id = ?").run(user.id);
+    console.log(`${email} promoted to admin via BOOTSTRAP_ADMIN_EMAIL.`);
+  } else {
+    console.log(`${email} is already an admin.`);
+  }
+}
+bootstrapAdminFromEnv();
 const authRoutes = require('./routes/auth');
 const listingRoutes = require('./routes/listings');
 const messageRoutes = require('./routes/messages');
