@@ -1,0 +1,15 @@
+{
+  "name": "nzvimbo-real-estate",
+  "version": "0.1.0",
+  "description": "Full-stack real estate marketplace — buy, rent and sell, budget to high-end.",
+  "private": true,
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "make-admin": "node scripts/make-admin.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}
